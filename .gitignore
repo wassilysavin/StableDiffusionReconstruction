@@ -4,6 +4,10 @@ identification/**
 mrifeat/**
 nsd/**
 nsdfeat/**
+LAION_dataloader_pipeline/laion_fmri_data/
+LAION_dataloader_pipeline/cache/
+LAION_dataloader_pipeline/derived/
+*.log
 
 # Thumbnails
 ._*
