@@ -133,7 +133,7 @@ body.drop main{outline:2px dashed var(--accent);outline-offset:8px}
  <div class="meta"><a id="paper">CVPR 2023 ↗</a><a class="mono" id="commit">a0a1b49 ↗</a></div>
 </header>
 <section class="title">
- <div><h1>Проверка загрузчиков</h1><p>Раскрой этап, чтобы увидеть, что сравнивать, зачем и где это в коде.</p></div>
+ <div><h1>Проверка загрузчиков</h1><p>Раскрой этап, чтобы увидеть результат, способ проверки и строки кода.</p></div>
  <div class="titletools">
  <button class="btn" id="guide" aria-expanded="false" aria-controls="how"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" width="17" height="17"><path d="m3 5 5 5-5 5m7 0h7"/></svg>Как запустить</button>
  <button class="btn primary" id="upload"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="17" height="17"><path d="M10 13V2M5 7l5-5 5 5M3 12v5h14v-5"/></svg>Загрузить отчёт</button>
@@ -155,7 +155,7 @@ body.drop main{outline:2px dashed var(--accent);outline-offset:8px}
    <label>Папка данных<input id="laiPath" placeholder="/path/to/laion_fmri_data" spellcheck="false"></label>
    <label>Папка признаков · по желанию<input id="featPath" placeholder="/path/to/derived/feat" spellcheck="false"></label>
    <div class="cmd"><code id="laiCmd"></code><button data-copy="laiCmd">Копировать</button></div>
-   <p class="caption">Используй Python 3.10+ и <a id="laiDeps">пакет laion-fmri ↗</a>. Без признаков останутся открытыми проверки z, c и пар строк.</p>
+   <p class="caption">Используй Python 3.10+ и <a id="laiDeps">пакет laion-fmri ↗</a>. В исходном отчёте c рассчитан отдельно. Для базовой проверки без признаков доступны 7 из 11 этапов.</p>
   </article>
  </div>
  <p>В первой строке вывода появится путь к <code>checks.json</code>. Перетащи файл сюда или нажми «Загрузить отчёт». Папка <code>loader_checks/runs</code> сохраняет план и журнал каждой попытки.</p>
@@ -249,6 +249,109 @@ body.drop main{outline:2px dashed var(--accent);outline-offset:8px}
   "outcome": "partial",
   "next": "Supply missing inputs."
 }</script>
+<script type="application/json" id="laionBaseline">{
+  "kind": "laion-audit-v1",
+  "subject": "sub-01",
+  "session": 1,
+  "counts": {
+    "raw": 1044,
+    "excluded": 36,
+    "trials": 1008,
+    "unique_images": 746,
+    "training_trials": 575,
+    "test_trials": 433,
+    "test_images": 333,
+    "overlap": 0
+  },
+  "checks": {
+    "ood": {
+      "matched": 1044,
+      "total": 1044
+    },
+    "order": {
+      "matched": 1008,
+      "total": 1008
+    },
+    "train": {
+      "matched": 2,
+      "total": 2
+    },
+    "test": {
+      "matched": 2,
+      "total": 2
+    },
+    "betas": {
+      "matched": 8,
+      "total": 8
+    },
+    "c": {
+      "matched": 746,
+      "total": 746
+    },
+    "captions": {
+      "matched": 746,
+      "total": 746
+    }
+  },
+  "notes": {
+    "ood": "Пропущено нужных показов 0. Лишних показов 0.",
+    "z": "Нет папки init_latent",
+    "pairing": "Проверены только строки c. Для полной сверки с β нужны также строки z.",
+    "photos": "Файл недоступен · task-images_stimuli.h5",
+    "c": "Отдельная проверка текстовой ветки SD 1.4 по открытым подписям. Совпало 908 из 908 строк c.",
+    "overlap": "Обучение · 413 разных ID в 575 показах. Тест · 333 ID в 433 показах. По векторам c сверено 908 из 908 строк."
+  },
+  "errors": {},
+  "id": "LAION-S01-TEXT-01",
+  "date": "2026-12-18T21:12:13.184860+00:00",
+  "revision": "19287c0688011d3c1f790bc9f862463347851468",
+  "feature_source": "text-only",
+  "limitation": "Separate text branch with SD v1.4 checkpoint. No pixels, z or joint pairing score.",
+  "model": "CompVis SD 1.4 CLIP",
+  "seed": 42,
+  "device": "cpu",
+  "hashes": {
+    "encode.py": "6d3a83da2a331792a90cb348eb0300220e9674af56d0cd83b46c7939c1b90e49",
+    "audit_text.py": "82ec25dbfe3f2d71f9de78105fe4be6a6ebdfdacca4500c8c3f0d41c29b4fb67"
+  },
+  "caption_rows": {
+    "matched": 908,
+    "total": 908
+  },
+  "temporary_bytes": 460847337,
+  "vector_bytes": 176557312,
+  "elapsed_s": 57.61,
+  "child_peak_rss": 1383038976,
+  "rss_unit": "bytes",
+  "outcome": "partial",
+  "split_audit": {
+    "date": "2026-12-18T21:28:50.570537+00:00",
+    "id": "LAION-S01-SPLIT-01",
+    "script_sha256": "96b1f7f0b4c6ce4c38eeede1881688e5daa9a085185830512cb415b7483a8cc9",
+    "raw": 1044,
+    "excluded": 36,
+    "train_trials": 575,
+    "test_trials": 433,
+    "distinct_vectors": 746,
+    "unique_ids": 746,
+    "ambiguous": 0,
+    "each_c_tr": {
+      "rows": 575,
+      "matched": 575,
+      "distinct_ids": 413
+    },
+    "ave_c_te": {
+      "rows": 333,
+      "matched": 333,
+      "distinct_ids": 333
+    },
+    "temporary_bytes": 460847337,
+    "overlap": [],
+    "outcome": "matched",
+    "elapsed_s": 14.641,
+    "child_peak_bytes": 722649088
+  }
+}</script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -257,10 +360,10 @@ const loader="a0a1b49d9232dda7f98313edb7a5cc8a1adeede4";
 const paper="https://openaccess.thecvf.com/content/CVPR2023/papers/Takagi_High-Resolution_Image_Reconstruction_With_Latent_Diffusion_Models_From_Human_Brain_CVPR_2023_paper.pdf";
 const packageURL="https://github.com/ViCCo-Group/LAION-fMRI/blob/346be19fa11ad1f3ae275d6eca0afaa495f051fb/";
 const names=["NSD","LAION-fMRI"];
-const orig=JSON.parse($("baseline").textContent);
-const reports=[orig,null];
+const initial=["baseline","laionBaseline"].map(id=>JSON.parse($(id).textContent));
+const reports=initial.slice();
 const active=[false,false];
-let openRow=null;
+let openRow=location.hash==="#overlap"?"overlap":null;
 const stateNames={yes:"Совпало",wait:"Нужен файл",todo:"Не проверено",fail:"Ошибка",na:"Не применяется"};
 const paths={
  yes:'<circle cx="9" cy="9" r="7.5" fill="currentColor" opacity=".14"/><path d="m5.4 9 2.4 2.4 4.9-5"/>',
@@ -314,7 +417,7 @@ const stages=[
  {key:"overlap",name:"Разделение выборок",rule:"0 общих ID у train и test",empty:"Сверить выборки",
  why:"Если фотография из теста встречалась в обучении, точность на новых фотографиях можно переоценить.",
  how:["В nsd_expdesign.mat выбери sharedix. Для сравнения с ID загрузчика вычти 1. Все показы этих кадров относятся к тесту. Проверь пересечение множеств ID.",
- "После удаления OOD отложи в тест все изображения с unique_or_shared = shared. Для обучения оставь unique. Проверь пересечение ID обучающих показов и тестовых изображений."],
+ "Исключи OOD. Сравни ID обучающих показов unique с ID тестовых изображений shared. Для этого достаточно таблиц показов и метаданных. Разные ID могут обозначать одинаковые фотографии."],
  refs:[[src(0,"make_subjmri",78,98),audit("nsd",31,57)],[src(1,"laion_common",28,46),audit("laion",40,75)]],common:[article("3.1",3)]},
  {key:"train",name:"Обучающая выборка",rule:"Один показ на строку",empty:"Сверить показы",
  why:"В обучении каждый повтор даёт отдельный пример. Усреднение на этом шаге изменит входы линейной регрессии.",
@@ -349,7 +452,7 @@ const stages=[
  {key:"c",name:"Признаки текста c",rule:"77 × 768 = 59 136",empty:"Проверить c",
  why:"Для каждой фотографии нужен один вектор признаков текста. Регрессия учится предсказывать его по реакции вентральной зрительной коры.",
  how:["Проверь c/{id}.npy или кэш c.npy. После усреднения представлений подписей CLIP у каждого изображения должно остаться 77 × 768 конечных чисел.",
- "Сверь c/{id}.npy с индексом фотографии. Ожидается 59 136 конечных чисел после усреднения по человеческим подписям. Повторный запуск CLIP в эту проверку не входит."],
+ "Сверь c/{id}.npy с индексом фотографии. Ожидается 59 136 конечных чисел после усреднения по человеческим подписям. В исходном отчёте текстовый энкодер запускался отдельно."],
  refs:[[src(0,"img2feat_sd",81,87)],[src(1,"img2feat_sd",55,58)]],common:[article("3.3",4),audit("common",49,88)]},
  {key:"pairing",name:"Пары β и признаков",rule:"Один ID у обеих строк",empty:"Сопоставить строки",
  why:"Ridge берёт β из строки X и целевой признак из той же строки Y. Сдвиг даже на одну строку испортит пары при правильном размере обеих матриц.",
@@ -474,7 +577,7 @@ function draw(){
  $("meta").textContent=reports.map((r,i)=>{
     if(!r)return names[i]+" · Нужен отчёт по реальным данным.";
     const id=r.id||"импортированный отчёт";
-    return names[i]+" · "+id+(r.errors.run?" · "+r.errors.run:"")+(r.feature_source==="cache"?" · Признаки из кэша.":"");
+    return names[i]+" · "+id+(r.errors.run?" · "+r.errors.run:"")+(r.feature_source==="cache"?" · Признаки из кэша.":r.feature_source==="text-only"?" · Текст проверен отдельно.":"");
  }).join("     ");
  $("raw").textContent=JSON.stringify({"NSD":reports[0],"LAION-fMRI":reports[1]},null,2);
  $("restore").hidden=!active.some(Boolean);
@@ -545,7 +648,7 @@ $("upload").onclick=()=>$("file").click();
 $("file").onchange=async e=>{await loadFiles(e.target.files);e.target.value=""};
 $("download").onclick=download;
 $("restore").onclick=()=>{
- reports[0]=orig;reports[1]=null;active.fill(false);openRow=null;draw();message("");
+ reports.splice(0,2,...initial);active.fill(false);openRow=null;draw();message("");
 };
 for(const el of document.querySelectorAll(".how input"))el.addEventListener("input",commands);
 for(const el of document.querySelectorAll("[data-copy]")){
@@ -575,7 +678,9 @@ $("paper").href=paper+"#page=4";
 $("nsdDeps").href=base+"blob/64b151eabfe1e518ecedbf1cd38675c02c8b8f86/one_image_test_run/requirements.txt";
 $("laiDeps").href=packageURL+"pyproject.toml#L11";
 document.querySelectorAll("a[href]").forEach(a=>{a.target="_blank";a.rel="noopener noreferrer"});
-validate(orig);
+initial.forEach((r,i)=>{
+ if(validate(r)!==i)throw Error("Отчёт не соответствует колонке набора данных.");
+});
 commands();
 draw();
 </script>
