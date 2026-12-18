@@ -1,0 +1,6 @@
+/runs/
+/models/
+*.bin
+*.ckpt
+*.safetensors
+*.npz
