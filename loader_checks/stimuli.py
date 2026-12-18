@@ -59,9 +59,9 @@ def audit_stimuli(report, data, nsd, unique):
             found = set(lookup(data, nsd, ids))
             report["checks"][stage] = dict(matched=len(found), total=len(ids))
             if ids - found:
-                report["errors"][stage] = f"Нет данных для ID {min(ids - found)}"
+                report["errors"][stage] = f"Missing data for ID {min(ids - found)}"
         except FileNotFoundError as exc:
             fallback = ("nsd_stimuli.hdf5" if nsd else "task-images_stimuli.h5") if stage == "photos" else "captions"
-            report["notes"][stage] = f"Файл недоступен · {exc.filename or fallback}"
+            report["notes"][stage] = f"File unavailable · {exc.filename or fallback}"
         except Exception as exc:
             report["errors"][stage] = str(exc)

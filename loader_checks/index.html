@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Проверка загрузчиков · NSD и LAION-fMRI</title>
+<title>Data loader checks · NSD and LAION-fMRI</title>
 <style>
 :root{color-scheme:dark;--bg:#0e1013;--sheet:#15171b;--panel:#1b1e23;--line:#2b2e34;--text:#f2f3f5;--soft:#abb0bb;--muted:#9299a7;--good:#67ddba;--amber:#f5bc68;--bad:#ff8f86;--accent:#bec2ff;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
 *{box-sizing:border-box}
@@ -133,42 +133,42 @@ body.drop main{outline:2px dashed var(--accent);outline-offset:8px}
  <div class="meta"><a id="paper">CVPR 2023 ↗</a><a class="mono" id="commit">a0a1b49 ↗</a></div>
 </header>
 <section class="title">
- <div><h1>Проверка загрузчиков</h1><p>Раскрой этап, чтобы увидеть результат, способ проверки и строки кода.</p></div>
+ <div><h1>Data loader checks</h1><p>Expand a stage to see the results, how to verify them and where to find the code.</p></div>
  <div class="titletools">
- <button class="btn" id="guide" aria-expanded="false" aria-controls="how"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" width="17" height="17"><path d="m3 5 5 5-5 5m7 0h7"/></svg>Как запустить</button>
- <button class="btn primary" id="upload"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="17" height="17"><path d="M10 13V2M5 7l5-5 5 5M3 12v5h14v-5"/></svg>Загрузить отчёт</button>
+ <button class="btn" id="guide" aria-expanded="false" aria-controls="how"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" width="17" height="17"><path d="m3 5 5 5-5 5m7 0h7"/></svg>How to run</button>
+ <button class="btn primary" id="upload"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="17" height="17"><path d="M10 13V2M5 7l5-5 5 5M3 12v5h14v-5"/></svg>Import report</button>
  <input type="file" id="file" accept=".json,application/json" hidden multiple>
  </div>
 </section>
 <section class="how" id="how" hidden>
- <div class="howhead"><h2>Повторить проверку</h2><button id="close" aria-label="Закрыть инструкцию">✕</button></div>
- <p>Открой терминал в корне ветки <code>w-loader-checks</code>. Укажи пути к данным и скопируй нужную команду. Загрузчик обработает одну сессию во временной папке. Обучение и генерация не запускаются.</p>
+ <div class="howhead"><h2>Run the checks</h2><button id="close" aria-label="Close instructions">✕</button></div>
+ <p>Open a terminal at the repository root on the <code>w-loader-checks</code> branch. Enter the data paths below and run the command for your dataset. The loader processes one session in a temporary folder. It skips model training and image generation.</p>
  <div class="explain">
   <article><h3>NSD · subj01</h3>
-   <p>Папка проекта с <code>data/nsd</code>, контрольным архивом <code>runs/cvpr2023/subj01_ses01_streams.npz</code> и кэшем <code>runs/cvpr2023/mac_features/subj01</code>.</p>
-   <label>Корневая папка проекта<input id="nsdPath" placeholder="/path/to/project" spellcheck="false"></label>
-   <div class="cmd"><code id="nsdCmd"></code><button data-copy="nsdCmd">Копировать</button></div>
-   <p class="caption">Используй окружение с <a id="nsdDeps">зависимостями NSD ↗</a>. Без исходного HDF5 проверка фотографий останется открытой.</p>
+   <p>Choose the project folder containing <code>data/nsd</code>, the reference archive <code>runs/cvpr2023/subj01_ses01_streams.npz</code> and the feature cache <code>runs/cvpr2023/mac_features/subj01</code>.</p>
+   <label>Project root<input id="nsdPath" placeholder="/path/to/project" spellcheck="false"></label>
+   <div class="cmd"><code id="nsdCmd"></code><button data-copy="nsdCmd">Copy</button></div>
+   <p class="caption">Use an environment with the <a id="nsdDeps">NSD dependencies ↗</a>. The image check requires the original HDF5 file.</p>
   </article>
   <article><h3>LAION-fMRI · sub-01</h3>
-   <p>В папке данных нужны <code>derivatives</code> и <code>stimuli</code>. Папку с готовыми признаками <code>init_latent/</code> и <code>c/</code> можно добавить позже.</p>
-   <label>Папка данных<input id="laiPath" placeholder="/path/to/laion_fmri_data" spellcheck="false"></label>
-   <label>Папка признаков · по желанию<input id="featPath" placeholder="/path/to/derived/feat" spellcheck="false"></label>
-   <div class="cmd"><code id="laiCmd"></code><button data-copy="laiCmd">Копировать</button></div>
-   <p class="caption">Используй Python 3.10+ и <a id="laiDeps">пакет laion-fmri ↗</a>. В исходном отчёте c рассчитан отдельно. Для базовой проверки без признаков доступны 7 из 11 этапов.</p>
+   <p>The data folder must contain <code>derivatives</code> and <code>stimuli</code>. To check precomputed features, also select the folder containing <code>init_latent/</code> and <code>c/</code>.</p>
+   <label>Data folder<input id="laiPath" placeholder="/path/to/laion_fmri_data" spellcheck="false"></label>
+   <label>Feature folder (optional)<input id="featPath" placeholder="/path/to/derived/feat" spellcheck="false"></label>
+   <div class="cmd"><code id="laiCmd"></code><button data-copy="laiCmd">Copy</button></div>
+   <p class="caption">Use Python 3.10+ and the <a id="laiDeps">laion-fmri package ↗</a>. The basic command covers 7 of 11 checks without feature files. The built-in report also includes a separate check of text features <i>c</i>.</p>
   </article>
  </div>
- <p>В первой строке вывода появится путь к <code>checks.json</code>. Перетащи файл сюда или нажми «Загрузить отчёт». Папка <code>loader_checks/runs</code> сохраняет план и журнал каждой попытки.</p>
+ <p>The first line of output gives the path to <code>checks.json</code>. Drop the file here or click “Import report”. Each run saves its plan and log in <code>loader_checks/runs</code>.</p>
 </section>
 <div class="notice" role="status" id="notice"></div>
 <div class="eyebrow">
- <span class="tag">Участник 01 <b>/</b> Сессия 01</span>
+ <span class="tag">Participant 01 <b>/</b> Session 01</span>
  <span class="tag" id="summary" aria-live="polite"></span>
 </div>
 <div class="sheet">
-<table aria-label="Сравнение результатов проверки NSD и LAION-fMRI">
+<table aria-label="NSD and LAION-fMRI loader results">
  <colgroup><col style="width:29%"><col style="width:27%"><col style="width:22%"><col style="width:22%"></colgroup>
- <thead><tr><th scope="col">Этап</th><th scope="col">Критерий</th>
+ <thead><tr><th scope="col">Stage</th><th scope="col">Criterion</th>
  <th scope="col"><div class="count">NSD <small id="score0"></small></div><div class="ticks" id="ticks0" aria-hidden="true"></div></th>
  <th scope="col"><div class="count">LAION-fMRI <small id="score1"></small></div><div class="ticks" id="ticks1" aria-hidden="true"></div></th>
  </tr></thead>
@@ -178,12 +178,12 @@ body.drop main{outline:2px dashed var(--accent);outline-offset:8px}
 <div class="foot">
  <div class="legend" id="legend"></div>
  <div class="tools">
- <button id="restore" class="link" hidden>Вернуть исходные данные</button>
- <button class="link" id="download">Скачать таблицу ↓</button>
+ <button id="restore" class="link" hidden>Restore original reports</button>
+ <button class="link" id="download">Download CSV ↓</button>
  </div>
 </div>
 <p class="metaNote" id="meta"></p>
-<details id="sourceInfo"><summary>Измерения и версии</summary><pre id="raw"></pre></details>
+<details id="sourceInfo"><summary>Measurements and versions</summary><pre id="raw"></pre></details>
 </main>
 <script type="application/json" id="baseline">{
   "kind": "nsd-audit-v1",
@@ -234,7 +234,7 @@ body.drop main{outline:2px dashed var(--accent);outline-offset:8px}
     }
   },
   "notes": {
-    "photos": "Файл недоступен · nsd_stimuli.hdf5"
+    "photos": "File unavailable · nsd_stimuli.hdf5"
   },
   "errors": {},
   "temporary_bytes": 672820494,
@@ -294,12 +294,12 @@ body.drop main{outline:2px dashed var(--accent);outline-offset:8px}
     }
   },
   "notes": {
-    "ood": "Пропущено нужных показов 0. Лишних показов 0.",
-    "z": "Нет папки init_latent",
-    "pairing": "Проверены только строки c. Для полной сверки с β нужны также строки z.",
-    "photos": "Файл недоступен · task-images_stimuli.h5",
-    "c": "Отдельная проверка текстовой ветки SD 1.4 по открытым подписям. Совпало 908 из 908 строк c.",
-    "overlap": "Обучение · 413 разных ID в 575 показах. Тест · 333 ID в 433 показах. По векторам c сверено 908 из 908 строк."
+    "ood": "0 missing trials and 0 extra trials.",
+    "z": "Missing folder · init_latent",
+    "pairing": "Only the c rows were checked. Full alignment with β also requires the z rows.",
+    "photos": "File unavailable · task-images_stimuli.h5",
+    "c": "A separate SD 1.4 check used public captions. All 908 text feature rows matched.",
+    "overlap": "Training · 413 distinct IDs across 575 trials. Test · 333 IDs across 433 trials. Text vectors confirmed 908 of 908 row IDs."
   },
   "errors": {},
   "id": "LAION-S01-TEXT-01",
@@ -364,7 +364,7 @@ const initial=["baseline","laionBaseline"].map(id=>JSON.parse($(id).textContent)
 const reports=initial.slice();
 const active=[false,false];
 let openRow=location.hash==="#overlap"?"overlap":null;
-const stateNames={yes:"Совпало",wait:"Нужен файл",todo:"Не проверено",fail:"Ошибка",na:"Не применяется"};
+const stateNames={yes:"Passed",wait:"Missing input",todo:"Not checked",fail:"Failed",na:"Not applicable"};
 const paths={
  yes:'<circle cx="9" cy="9" r="7.5" fill="currentColor" opacity=".14"/><path d="m5.4 9 2.4 2.4 4.9-5"/>',
  todo:'<circle cx="9" cy="9" r="6" stroke-width="1.25" opacity=".7"/>',
@@ -395,69 +395,69 @@ function src(i,file,a,b){
 }
 // Audit code lives on its own branch.
 function audit(file,a,b){
- return lines("loader_checks/"+file+".py",a,b,"w-loader-checks","Проверка · "+file+".py");
+ return lines("loader_checks/"+file+".py",a,b,"w-loader-checks","Check · "+file+".py");
 }
 // PDF page 1 corresponds to CVPR page 14453.
 function article(section,page){
- return link(paper+"#page="+page,"Статья · §"+section+" · с. "+(14452+page));
+ return link(paper+"#page="+page,"Paper · §"+section+" · p. "+(14452+page));
 }
 const ridge=lines("codes/utils/ridge.py",65,78);
 const stages=[
- {key:"order",name:"Порядок показов",rule:"Каждая строка на своём месте",empty:"Проверить ID",
- why:"Если сдвинуть журнал на одну строку, реакция мозга окажется связана с чужой фотографией.",
+ {key:"order",name:"Presentation order",rule:"Each row matches its trial",empty:"Check IDs",
+ why:"A one-row shift in the trial log would pair a brain response with the wrong image.",
  how:[
- "Сверь RUN, TRIAL и 73KID из responses.tsv с subjectim и masterordering из nsd_expdesign.mat. В subj01_stims.npy должен быть 73KID − 1. В stims_ave сохраняется порядок первого показа.",
- "Соедини label из trials.tsv с image_name из task-images_metadata.csv. Сверь beta_index внутри каждого run, затем порядок оставшихся показов со stims.npy. Уникальные ID в stims_ave отсортированы по номеру строки CSV."],
+ "Compare RUN, TRIAL and 73KID in responses.tsv with subjectim and masterordering in nsd_expdesign.mat. The IDs in subj01_stims.npy should equal 73KID − 1. In stims_ave, images follow the order of first presentation.",
+ "Match label in trials.tsv to image_name in task-images_metadata.csv. Check beta_index within each run, then compare the retained trials with stims.npy in order. In stims_ave, unique IDs follow CSV row order."],
  refs:[[src(0,"make_subjmri",26,45),audit("nsd",20,60)],[src(1,"make_subjmri",32,50),audit("laion",20,75)]],common:[article("3.1",3)]},
- {key:"ood",name:"Исключение OOD",rule:"0 показов OOD в выборках",empty:"Исключить OOD",
- why:"Эти изображения нужны для отдельной проверки обобщения. В основной проверке они могут изменить и обучение, и оценку.",
- how:["В этом протоколе NSD нет отдельной метки OOD. Этап не входит в итоговый счёт NSD.",
- "Отбери dataset ≠ OOD по таблице стимулов. Сравни состав и число повторов каждого ID с sub-01_stims.npy. К томам β должна применяться та же маска. Число исключённых показов зависит от сессии."],
+ {key:"ood",name:"OOD exclusion",rule:"No OOD trials in either set",empty:"Exclude OOD",
+ why:"Out-of-distribution (OOD) images are reserved for a separate generalization test. Including them here could affect both training and evaluation.",
+ how:["This NSD protocol has no separate OOD label. This check is excluded from the NSD score.",
+ "Keep rows where dataset ≠ OOD in the stimulus table. Compare the retained IDs and their presentation counts with sub-01_stims.npy. Apply the same filter to the β volumes. The number of excluded trials varies by session."],
  refs:[[src(0,"make_subjmri",78,98)],[src(1,"laion_common",23,46),src(1,"make_subjmri",39,58),audit("laion",40,75)]],common:[]},
- {key:"overlap",name:"Разделение выборок",rule:"0 общих ID у train и test",empty:"Сверить выборки",
- why:"Если фотография из теста встречалась в обучении, точность на новых фотографиях можно переоценить.",
- how:["В nsd_expdesign.mat выбери sharedix. Для сравнения с ID загрузчика вычти 1. Все показы этих кадров относятся к тесту. Проверь пересечение множеств ID.",
- "Исключи OOD. Сравни ID обучающих показов unique с ID тестовых изображений shared. Для этого достаточно таблиц показов и метаданных. Разные ID могут обозначать одинаковые фотографии."],
+ {key:"overlap",name:"Train/test split",rule:"No IDs in common",empty:"Check split",
+ why:"If a test image also appears in training, the model’s accuracy on new images can look higher than it is.",
+ how:["Read sharedix from nsd_expdesign.mat. Subtract 1 to match the loader’s IDs. Assign all presentations of these images to the test set. Check whether any ID occurs in both sets.",
+ "Exclude OOD trials. Compare the IDs of training trials marked unique with the IDs of test images marked shared. The trial log and metadata suffice for this check. Different IDs can still refer to identical images."],
  refs:[[src(0,"make_subjmri",78,98),audit("nsd",31,57)],[src(1,"laion_common",28,46),audit("laion",40,75)]],common:[article("3.1",3)]},
- {key:"train",name:"Обучающая выборка",rule:"Один показ на строку",empty:"Сверить показы",
- why:"В обучении каждый повтор даёт отдельный пример. Усреднение на этом шаге изменит входы линейной регрессии.",
- how:["Сравни *_betas_tr.npy с отдельными β всех обучающих показов для early и ventral. У каждого показа должна быть своя строка в *_each_*_tr.npy.",
- "Сверь *_betas_tr.npy для laionEVC и laionventral со всеми оставшимися обучающими показами в порядке trials.tsv. Сохрани повторы, даже если на них одно изображение."],
+ {key:"train",name:"Training set",rule:"One row per presentation",empty:"Check trials",
+ why:"Each repeat provides a separate training example. Averaging at this stage would change the inputs to the linear regression.",
+ how:["For early and ventral, compare *_betas_tr.npy with the β estimates for each training trial. Each presentation must have its own row in *_each_*_tr.npy.",
+ "For laionEVC and laionventral, compare *_betas_tr.npy with all retained training trials in trials.tsv order. Keep every repeat of the same image."],
  refs:[[src(0,"make_subjmri",78,87)],[src(1,"make_subjmri",53,67)]],common:[article("3.1",4),ridge,audit("common",7,45)]},
- {key:"test",name:"Тестовая выборка",rule:"Среднее по повторам одного ID",empty:"Сверить средние",
- why:"Для каждого тестового кадра нужен один вектор β на область. Например, если у одного вокселя для этого кадра были значения 2 и 6, ожидается 4.",
- how:["Сгруппируй тестовые показы по ID. Вычисли среднее каждого вокселя в группе и сравни с *_betas_ave_te.npy в порядке первого появления. В одной сессии доступны лишь некоторые из трёх повторов статьи.",
- "Собери повторы одного shared-кадра после исключения OOD. Пересчитай среднее вдоль оси показов. Сверь *_betas_ave_te.npy в порядке отсортированных ID."],
+ {key:"test",name:"Test set",rule:"Average repeats by ID",empty:"Check means",
+ why:"Each test image needs one β vector per region. If a voxel has β values of 2 and 6 for the same image, its mean should be 4.",
+ how:["Group test trials by ID and average each voxel across repeats. Compare with *_betas_ave_te.npy in order of first presentation. A single session may include fewer than three presentations of an image.",
+ "After excluding OOD trials, group presentations of each shared image. Average across trials and compare with *_betas_ave_te.npy in ascending ID order."],
  refs:[[src(0,"make_subjmri",70,98)],[src(1,"make_subjmri",61,69)]],common:[article("3.1",4),ridge,audit("common",7,45)]},
- {key:"betas",name:"Значения β по областям",rule:"2 области × 4 матрицы",empty:"Сверить с NIfTI",
- why:"β — оценка реакции вокселя на показ. Одинаковая форма файлов ещё не гарантирует, что загрузчик выбрал нужные воксели.",
- how:["Для early и ventral сравни tr, te, ave_tr, ave_te с независимой выборкой из betas_session01.hdf5 по атласу streams.nii.gz. Контроль хранится в subj01_ses01_streams.npz. Все элементы должны совпасть точно.",
- "Прочитай тома NIfTI по порядку, примени пересечение масок R² и области laionEVC или laionventral. Удали воксели с NaN после фильтрации OOD. Сверь 8 матриц с допусками rtol = 10⁻⁵ и atol = 10⁻⁶ для float32."],
+ {key:"betas",name:"β values by region",rule:"2 regions × 4 matrices",empty:"Check NIfTI",
+ why:"A β value estimates a voxel’s response to one presentation. Matrix dimensions alone cannot confirm that the loader selected the correct voxels.",
+ how:["For early and ventral, compare tr, te, ave_tr and ave_te with values extracted independently from betas_session01.hdf5 using streams.nii.gz. The reference is in subj01_ses01_streams.npz. Every value must match exactly.",
+ "Read the NIfTI volumes in order. Intersect the R² mask with each region mask (laionEVC and laionventral). After excluding OOD trials, drop voxels with NaN values. Compare all 8 float32 matrices using rtol = 10⁻⁵ and atol = 10⁻⁶."],
  refs:[[src(0,"make_subjmri",49,76),audit("nsd",60,69)],[src(1,"make_subjmri",53,69),audit("laion",78,113),link(packageURL+"laion_fmri/subject.py#L457-L478","Subject.get_betas · 457–478")]],common:[article("3.1",4),audit("common",7,45)]},
- {key:"photos",name:"Фотографии",rule:"Читаемый RGB для каждого ID",empty:"Проверить HDF5",
- why:"Чтобы заново получить признаки z и сравнить реконструкцию с оригиналом, нужны исходные фотографии. Кэш позволяет проверить форму и порядок уже готовых признаков.",
- how:["Открой nsd_stimuli.hdf5 → imgBrick. Для каждого уникального 73KID проверь элемент с индексом 73KID − 1, размер и наличие трёх каналов. Если есть маска have, изображение должно быть доступно.",
- "Возьми номер строки task-images_metadata.csv. По нему прочитай images в task-images_stimuli.h5, декодируй JPEG и убедись, что получено RGB-изображение."],
+ {key:"photos",name:"Images",rule:"Readable RGB image per ID",empty:"Check HDF5",
+ why:"The original images are needed to recompute z and compare reconstructions with their targets. Cached features let us check vector shape and order.",
+ how:["Open nsd_stimuli.hdf5 → imgBrick. For each distinct 73KID, read index 73KID − 1 and check the image dimensions and three color channels. If the have mask exists, it must mark the image as available.",
+ "Use the row index in task-images_metadata.csv to read the corresponding entry in images from task-images_stimuli.h5. Decode the JPEG and verify that it yields an RGB image."],
  refs:[[src(0,"img2feat_sd",69,79)],[src(1,"laion_common",60,67)]],common:[audit("stimuli",34,52)]},
- {key:"captions",name:"Подписи",rule:"Хотя бы одна на каждый ID",empty:"Проверить тексты",
- why:"Текстовый код c зависит от подписей к конкретной фотографии. Даже существующий текст бесполезен, если он относится к другому ID.",
- how:["Свяжи nsdId из nsd_stim_info_merged.csv с cocoId и cocoSplit. В captions_train2017.json или captions_val2017.json найди хотя бы одну непустую подпись для соответствующего image_id.",
- "В task-images_desc-captions.csv оставь source = human. Сопоставь подписи по image_name с task-images_metadata.csv и проверь, что у каждого выбранного изображения есть текст."],
+ {key:"captions",name:"Human captions",rule:"At least one caption per ID",empty:"Check captions",
+ why:"The text feature vector c comes from the captions for one image. A caption linked to the wrong ID would give the model the wrong target.",
+ how:["Map nsdId to cocoId and cocoSplit in nsd_stim_info_merged.csv. Find at least one nonempty caption for the corresponding image_id in captions_train2017.json or captions_val2017.json.",
+ "Keep rows with source = human in task-images_desc-captions.csv. Match image_name to task-images_metadata.csv and verify that each selected image has a nonempty caption."],
  refs:[[src(0,"img2feat_sd",40,48)],[src(1,"laion_common",49,57)]],common:[audit("stimuli",11,30)]},
- {key:"z",name:"Признаки изображения z",rule:"4 × 40 × 40 = 6 400",empty:"Проверить z",
- why:"Изображение 320 × 320 кодируется в 4 канала по 40 × 40. По реакции ранней зрительной коры регрессия учится предсказывать этот вектор.",
- how:["Проверь, что init_latent/{id}.npy для каждого кадра содержит 6 400 конечных чисел. В режиме кэша скрипт выбирает z.npy по stimulus_ids.npy и ready.npy.",
- "Проверь файлы init_latent/{id}.npy по ID из метаданных. Ожидается одномерный вектор из 6 400 конечных чисел. В этом протоколе проверяется уже вычисленный z."],
+ {key:"z",name:"Image features z",rule:"4 × 40 × 40 = 6,400",empty:"Check z",
+ why:"The encoder maps a 320 × 320 image to 4 channels of 40 × 40 values. The regression model learns to predict this vector from responses in early visual cortex.",
+ how:["Check that init_latent/{id}.npy contains 6,400 finite values for each image. In cache mode, the script selects rows from z.npy using stimulus_ids.npy and ready.npy.",
+ "Check each init_latent/{id}.npy against its metadata ID. Each precomputed z must be a one-dimensional vector of 6,400 finite values."],
  refs:[[src(0,"img2feat_sd",73,87)],[src(1,"img2feat_sd",49,58)]],common:[article("3.3",4),audit("common",49,88)]},
- {key:"c",name:"Признаки текста c",rule:"77 × 768 = 59 136",empty:"Проверить c",
- why:"Для каждой фотографии нужен один вектор признаков текста. Регрессия учится предсказывать его по реакции вентральной зрительной коры.",
- how:["Проверь c/{id}.npy или кэш c.npy. После усреднения представлений подписей CLIP у каждого изображения должно остаться 77 × 768 конечных чисел.",
- "Сверь c/{id}.npy с индексом фотографии. Ожидается 59 136 конечных чисел после усреднения по человеческим подписям. В исходном отчёте текстовый энкодер запускался отдельно."],
+ {key:"c",name:"Text features c",rule:"77 × 768 = 59,136",empty:"Check c",
+ why:"Each image needs one text feature vector. The regression model learns to predict it from responses in ventral visual cortex.",
+ how:["Check c/{id}.npy or the cached c.npy. After averaging the CLIP representations across captions, each image should have 77 × 768 finite values.",
+ "Match c/{id}.npy to the image index. Averaging across human captions should yield 59,136 finite values. The baseline report used a separate text encoder run."],
  refs:[[src(0,"img2feat_sd",81,87)],[src(1,"img2feat_sd",55,58)]],common:[article("3.3",4),audit("common",49,88)]},
- {key:"pairing",name:"Пары β и признаков",rule:"Один ID у обеих строк",empty:"Сопоставить строки",
- why:"Ridge берёт β из строки X и целевой признак из той же строки Y. Сдвиг даже на одну строку испортит пары при правильном размере обеих матриц.",
- how:["В *_each_*_tr.npy и *_ave_*_te.npy сверь каждую строку с файлом её ID для z и c. Отдельно проверь порядок ID и все β-матрицы. Это проверяет совпадение ID. Смысловое соответствие фотографии и подписи требует отдельного просмотра.",
- "Сопоставь *_each_*_tr.npy и *_ave_*_te.npy с файлами признаков по ID. Учитывай порядок показов для train и сортировку уникальных ID для test. Нужны также совпавшие β и маска OOD."],
+ {key:"pairing",name:"β and feature alignment",rule:"Same ID in both rows",empty:"Check row pairs",
+ why:"Ridge regression pairs a row of β values in X with the same row of target features in Y. A one-row shift breaks this pairing even if both matrices have the expected dimensions.",
+ how:["Compare each row of *_each_*_tr.npy and *_ave_*_te.npy with the z and c files for its ID. Check ID order and all β matrices separately. Verifying that a caption describes the image requires visual inspection.",
+ "Match rows of *_each_*_tr.npy and *_ave_*_te.npy to feature files by ID. Use trial order for training and sorted unique IDs for testing. The β matrices and OOD filter must also match the reference."],
  refs:[[src(0,"make_subjstim",30,54)],[src(1,"make_subjstim",22,29)]],common:[ridge,audit("common",49,93)]}
 ];
 // Validate the schema and every denominator before replacing either column.
@@ -467,79 +467,81 @@ function validate(r){
  const n=x=>Number.isSafeInteger(x)&&x>=0;
  if(i<0||r.subject!==["subj01","sub-01"][i]||r.session!==1||
     ![r.counts,r.checks,r.notes,r.errors].every(record))
-   throw Error("Нужен checks.json для участника 01, сессии 01. Вывод --check содержит только предварительные сведения.");
+   throw Error("Select checks.json for participant 01, session 01. The --check output only contains preliminary information.");
  const c=r.counts;
  if(![...Object.values(r.errors),...Object.values(r.notes)].every(x=>typeof x==="string"))
-   throw Error("Некорректное описание результата.");
+   throw Error("Invalid report note or error message.");
  if(!Object.keys(c).length && !Object.keys(r.checks).length && Object.keys(r.errors).length) return i;
  if(![c.raw,c.excluded,c.trials,c.unique_images,c.training_trials,c.test_trials,c.test_images].every(n)
     ||c.raw!==c.trials+c.excluded||c.trials!==c.training_trials+c.test_trials
     ||!c.training_trials||!c.test_images||c.unique_images>c.trials||c.test_images>c.test_trials
     ||c.unique_images<=c.test_images||c.unique_images>c.training_trials+c.test_images
-    ||(c.overlap!==undefined&&!n(c.overlap))) throw Error("В отчёте расходятся количества показов или изображений.");
+    ||(c.overlap!==undefined&&!n(c.overlap))) throw Error("The trial or image counts in the report are inconsistent.");
  if(!i && (c.raw!==750||c.excluded!==0||c.unique_images!==583||c.training_trials!==688||c.test_images!==47))
-   throw Error("Отчёт не соответствует NSD subj01, сессия 01.");
+   throw Error("The report does not match NSD subj01, session 01.");
  const sizes={order:c.trials,ood:c.raw,train:2,test:2,betas:8,photos:c.unique_images,captions:c.unique_images,
               z:c.unique_images,c:c.unique_images,pairing:2*(c.training_trials+c.test_images)};
  for(const [key,val] of Object.entries(r.checks)){
   if(!record(val)||!n(val.matched)||!n(val.total)||val.total!==sizes[key]||!val.total||val.matched>val.total)
-    throw Error("Некорректная проверка в файле · "+key);
+    throw Error("Invalid check in report · "+key);
  }
  return i;
 }
-const fmt=x=>x.toLocaleString("ru-RU").replaceAll("\u00a0","\u202f");
+const fmt=x=>x.toLocaleString("en-US");
+const overlapLabel=n=>fmt(n)+(n===1?" ID in common":" IDs in common");
 const ratio=v=>fmt(v.matched)+" / "+fmt(v.total);
-const keyLabels={order:"показов",ood:"исходных показов",train:"матриц",test:"матриц",betas:"матриц",photos:"фото",captions:"изображений с текстом",z:"векторов",c:"векторов",pairing:"строк"};
+const keyLabels={order:"Trials in order",ood:"Trials accounted for",train:"Matching matrices",test:"Matching matrices",betas:"Matching matrices",photos:"Readable images",captions:"Images with captions",z:"Valid vectors",c:"Valid vectors",pairing:"Matching rows"};
 // Keep unknown stages pending and never infer matched pairs from equal dimensions alone.
 function result(k,i){
  const r=reports[i];
- if(!i&&k==="ood")return ["na","Не применяется"];
- if(!r)return ["todo","Нет отчёта"];
+ if(!i&&k==="ood")return ["na","Not applicable"];
+ if(!r)return ["todo","No report"];
  const v=r.checks[k],c=r.counts;
- if(r.errors.run)return k==="order"?["fail","Сбой запуска"]:["todo","Нет проверки"];
- if(r.errors[k]||v&&v.matched!==v.total)return ["fail",v?ratio(v):"Ошибка"];
+ if(r.errors.run)return k==="order"?["fail","Run failed"]:["todo","Not checked"];
+ if(r.errors[k]||v&&v.matched!==v.total)return ["fail",v?ratio(v):"Failed"];
  if(k==="overlap"){
-   if(c.overlap>0)return ["fail",fmt(c.overlap)+" общих ID"];
-   if(c.overlap===0&&result("order",i)[0]==="yes"&&(!i||result("ood",i)[0]==="yes"||c.excluded===0))return ["yes","0 общих ID"];
-   return ["todo","Нет проверки"];
+   if(c.overlap>0)return ["fail",overlapLabel(c.overlap)];
+   if(c.overlap===0&&result("order",i)[0]==="yes"&&(!i||result("ood",i)[0]==="yes"||c.excluded===0))return ["yes",overlapLabel(0)];
+   return ["todo","Not checked"];
  }
- if(!v)return [r.notes[k]?"wait":"todo",k==="photos"&&r.notes[k]?"Нет файла":r.notes[k]?"Нет данных":"Нет проверки"];
+ if(!v)return [r.notes[k]?"wait":"todo",k==="photos"&&r.notes[k]?"Missing file":r.notes[k]?"Missing data":"Not checked"];
  if(k==="pairing"){
    const deps=["order","overlap","train","test","betas","z","c"].map(key=>result(key,i)[0]);
-   if(deps.includes("fail"))return ["fail","Проверь входы"];
-   if(deps.some(x=>x!=="yes"))return ["todo","Нет сверки входов"];
+   if(deps.includes("fail"))return ["fail","Check inputs"];
+   if(deps.some(x=>x!=="yes"))return ["todo","Inputs unverified"];
  }
- if(k==="train")return ["yes",fmt(c.training_trials)+" показов"];
- if(k==="test")return ["yes",fmt(c.test_trials)+" → "+fmt(c.test_images)+" фото"];
- if(k==="ood")return c.excluded?["yes","Исключено "+fmt(c.excluded)]:["todo","В сессии нет OOD"];
- return ["yes",ratio(v)+" "+(k==="betas"?"матриц":k==="pairing"?"строк":k==="order"?"показов":"")];
+ if(k==="train")return ["yes",fmt(c.training_trials)+" trials"];
+ if(k==="test")return ["yes",fmt(c.test_trials)+" trials → "+fmt(c.test_images)+" images"];
+ if(k==="ood")return c.excluded?["yes","Excluded "+fmt(c.excluded)]:["todo","No OOD trials"];
+ const unit={betas:" matrices",pairing:" rows",order:" trials"}[k]||"";
+ return ["yes",ratio(v)+unit];
 }
 // Detail text comes from the same fields as the summary cell.
 function facts(stage,i){
  const k=stage.key,r=reports[i], [state,text]=result(k,i);
  if(state==="na")return "";
- if(!r)return "Нужен checks.json для sub-01, сессии 01. Синтетические проверки в расчёт не входят.";
+ if(!r)return "Import checks.json for sub-01, session 01. Synthetic tests do not count toward this score.";
  const vals=r.checks[k],c=r.counts;
  const details=[r.errors.run,r.errors[k],r.notes[k]].filter(Boolean);
- if(vals)details.push("Совпало "+keyLabels[k]+" · "+ratio(vals));
- if(k==="overlap"&&c.overlap!==undefined)details.push("Пересечение · "+fmt(c.overlap)+" ID");
+ if(vals)details.push(keyLabels[k]+" · "+ratio(vals));
+ if(k==="overlap"&&c.overlap!==undefined)details.push(overlapLabel(c.overlap));
  if(k==="pairing"&&vals)details.push("2 × ("+fmt(c.training_trials)+" + "+fmt(c.test_images)+") = "+fmt(vals.total));
- if(k==="order"&&vals)details.push("Уникальных фотографий · "+fmt(c.unique_images));
- if((k==="z"||k==="c")&&vals)details.push(r.feature_source==="cache"?"Готовые признаки из кэша":"Проверены файлы признаков");
- if(k==="test"&&vals)details.push(fmt(c.test_trials)+" тестовых показов → "+fmt(c.test_images)+" изображений");
- if(k==="train"&&vals)details.push("Показов в обучении · "+fmt(c.training_trials));
- if(k==="ood"&&vals)details.push("Исключено "+fmt(c.excluded)+" из "+fmt(c.raw));
+ if(k==="order"&&vals)details.push("Distinct images · "+fmt(c.unique_images));
+ if((k==="z"||k==="c")&&vals)details.push(r.feature_source==="cache"?"Cached features":"Feature files checked");
+ if(k==="test"&&vals)details.push(fmt(c.test_trials)+" test trials → "+fmt(c.test_images)+" images");
+ if(k==="train"&&vals)details.push("Training trials · "+fmt(c.training_trials));
+ if(k==="ood"&&vals)details.push("Excluded "+fmt(c.excluded)+" of "+fmt(c.raw)+" trials");
  details.push("checks.json → "+(k==="overlap"?"counts.overlap":"checks."+k));
  return details.join("\n");
 }
 // Expand both protocols together to keep the corresponding source references in view.
 function detail(s){
- return '<div class="reason"><b>Зачем</b><span>'+esc(s.why)+'</span></div><div class="explain">'+names.map((name,i)=>{
+ return '<div class="reason"><b>Why</b><span>'+esc(s.why)+'</span></div><div class="explain">'+names.map((name,i)=>{
   const [st]=result(s.key,i);
   return '<article><div class="fact '+st+'"><h3>'+name+'</h3><span class="status">'+stateNames[st]+'</span></div><p>'+esc(s.how[i])+
    '</p><div class="datum">'+esc(facts(s,i))+'</div><div class="source">'+s.refs[i].join("")+'</div></article>';
  }).join("")+'</div><div class="sourceline"><div class="source">'+s.common.join("")+
- '</div><button class="link" data-guide>Как повторить '+icon("arrow")+'</button></div>';
+ '</div><button class="link" data-guide>How to run '+icon("arrow")+'</button></div>';
 }
 // Reveal one comparison without losing the surrounding stages.
 function setOpen(key){
@@ -559,10 +561,10 @@ function draw(){
    const passed=set.filter(([st])=>st==="yes").length;
    const total=set.filter(([st])=>st!=="na").length;
    problems+=set.filter(([st])=>st==="fail").length;
-   $("score"+i).textContent=reports[i]?passed+" / "+total:"нет отчёта";
+   $("score"+i).textContent=reports[i]?passed+" / "+total:"No report";
    $("ticks"+i).innerHTML=set.map(([st])=>'<span class="'+st+'"></span>').join("");
  }
- $("summary").textContent=problems?"Этапов с ошибкой · "+problems:"Выполнено проверок · "+stats.flat().filter(([st])=>st==="yes").length+" из "+stats.flat().filter(([st])=>st!=="na").length;
+ $("summary").textContent=problems?"Failed checks · "+problems:"Checks passed · "+stats.flat().filter(([st])=>st==="yes").length+" of "+stats.flat().filter(([st])=>st!=="na").length;
  $("rows").innerHTML=stages.map((s,n)=>{
   const cells=stats.map((col,i)=>{
     const [st,val]=col[n];
@@ -575,9 +577,9 @@ function draw(){
  }).join("");
  $("legend").innerHTML=["yes","wait","todo","fail"].map(st=>'<span><span class="sign '+st+'">'+icon(st)+'</span>'+stateNames[st]+'</span>').join("");
  $("meta").textContent=reports.map((r,i)=>{
-    if(!r)return names[i]+" · Нужен отчёт по реальным данным.";
-    const id=r.id||"импортированный отчёт";
-    return names[i]+" · "+id+(r.errors.run?" · "+r.errors.run:"")+(r.feature_source==="cache"?" · Признаки из кэша.":r.feature_source==="text-only"?" · Текст проверен отдельно.":"");
+    if(!r)return names[i]+" · A report on real data is required.";
+    const id=r.id||"imported report";
+    return names[i]+" · "+id+(r.errors.run?" · "+r.errors.run:"")+(r.feature_source==="cache"?" · Cached features.":r.feature_source==="text-only"?" · Text features checked separately.":"");
  }).join("     ");
  $("raw").textContent=JSON.stringify({"NSD":reports[0],"LAION-fMRI":reports[1]},null,2);
  $("restore").hidden=!active.some(Boolean);
@@ -587,18 +589,18 @@ function draw(){
 async function loadFiles(files){
  try{
   if(!files.length)return;
-  if(files.length>2)throw Error("Можно загрузить по одному отчёту для каждой выборки.");
+  if(files.length>2)throw Error("Import one report per dataset.");
   const pairs=await Promise.all([...files].map(async f=>{
-    if(f.size>1024*1024)throw Error("Нужен небольшой файл checks.json, до 1 МБ.");
+    if(f.size>1024*1024)throw Error("Select a checks.json file up to 1 MB.");
     const r=JSON.parse(await f.text());
     return [validate(r),r];
   }));
-  if(new Set(pairs.map(([i])=>i)).size!==pairs.length)throw Error("Два отчёта одной выборки. Выбери один из них.");
+  if(new Set(pairs.map(([i])=>i)).size!==pairs.length)throw Error("Both reports cover the same dataset. Select one.");
   for(const [i,r] of pairs){reports[i]=r;active[i]=true}
   openRow=stages.find(s=>pairs.some(([i])=>result(s.key,i)[0]==="fail"))?.key||null;
   draw();
-  message("Обновлено · "+pairs.map(([i])=>names[i]).join(", ")+". Файлы остаются на устройстве. После перезагрузки откроется исходная таблица.");
- }catch(e){message(e instanceof SyntaxError?"Файл не удалось прочитать. Нужен JSON из loader_checks.":e.message,true)}
+  message("Updated · "+pairs.map(([i])=>names[i]).join(", ")+". Files stay on this device. Reload the page to restore the original reports.");
+ }catch(e){message(e instanceof SyntaxError?"Could not read the file. Choose a JSON report from loader_checks.":e.message,true)}
 }
 // Announce whether local report parsing succeeded.
 function message(text,error=false){
@@ -624,7 +626,7 @@ function guide(yes){
 }
 // Use a native file download so no reports or paths leave the browser.
 function download(){
- const data=[["Этап","Критерий","NSD · статус","NSD · результат","LAION-fMRI · статус","LAION-fMRI · результат"]];
+ const data=[["Stage","Criterion","NSD · status","NSD · result","LAION-fMRI · status","LAION-fMRI · result"]];
  for(const s of stages)data.push([s.name,s.rule,...[0,1].flatMap(i=>{
   const [st,val]=result(s.key,i);return [stateNames[st],val];
  })]);
@@ -656,13 +658,13 @@ for(const el of document.querySelectorAll("[data-copy]")){
   const text=$(el.dataset.copy);
   try{
    await navigator.clipboard.writeText(text.textContent);
-   el.textContent="Скопировано";
+   el.textContent="Copied";
   }catch{
    const range=document.createRange();range.selectNodeContents(text);
    const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
    el.textContent="⌘C / Ctrl+C";
   }
-  setTimeout(()=>el.textContent="Копировать",1800);
+  setTimeout(()=>el.textContent="Copy",1800);
  };
 }
 document.addEventListener("dragover",e=>{e.preventDefault();document.body.classList.add("drop")});
@@ -679,7 +681,7 @@ $("nsdDeps").href=base+"blob/64b151eabfe1e518ecedbf1cd38675c02c8b8f86/one_image_
 $("laiDeps").href=packageURL+"pyproject.toml#L11";
 document.querySelectorAll("a[href]").forEach(a=>{a.target="_blank";a.rel="noopener noreferrer"});
 initial.forEach((r,i)=>{
- if(validate(r)!==i)throw Error("Отчёт не соответствует колонке набора данных.");
+ if(validate(r)!==i)throw Error("The report does not match the dataset column.");
 });
 commands();
 draw();
