@@ -1,0 +1,16 @@
+numpy==2.0.2
+scipy==1.13.1
+himalaya==0.4.11
+scikit-learn==1.6.1
+pandas==2.3.3
+h5py==3.14.0
+nibabel==5.3.2
+Pillow==11.3.0
+torch==2.8.0
+omegaconf==2.3.0
+diffusers==0.35.2
+transformers==4.57.3
+einops==0.8.2
+ftfy==6.2.3
+tqdm==4.67.1
+laion-fmri @ git+https://github.com/ViCCo-Group/LAION-fMRI.git@346be19fa11ad1f3ae275d6eca0afaa495f051fb
